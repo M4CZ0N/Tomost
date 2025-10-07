@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tomost</title>
+    <style>
+        body{
+            position: relative;
+            padding: 0;
+            margin: 0;
+            background-color: rgb(127, 127, 127);
+            overflow-x: hidden;
+            max-height: 1000px;
+        }
+        header{
+            background-image: url(most.png);
+            background-repeat: no-repeat;
+            height: 600px;
+            margin: auto;
+            text-align: center;
+            color: rgb(214, 214, 214);
+            font-size: 200px;
+            font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+            
+        }
+        .nav-site{
+            height: 200px;
+            width: 100%;
+            background-color: aquamarine;
+            display: flex;
+            justify-content: flex-end;
+            align-content: center;
+            padding: 10px;
+            box-sizing: border-box;          
+        }
+        .przycisk{
+           border: 0;
+           border-radius: 5px;
+           background-color: rgb(214, 214, 214);
+           position: absolute;
+           top: 2px;
+           right: 2px;
+           height: 50px;
+           width: 90px;
+           font-size: 25px;
+           font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+           color: rgb(0, 0, 0);
+        }
+        .menu{
+            display: flex;
+            box-sizing: border-box;
+            position: absolute;
+            top: 55px;
+            right: 0;
+            height: 500px;
+            width: 300px;
+            background-color: rgb(27, 91, 94);
+            transform: translateX(100%);
+            transition: 2s transform ease-in-out;
+            border-radius: 10px 0 0 10px;
+
+        }
+        ul{
+            padding: 0;
+            list-style-type: none;
+            margin: 0 10px;
+            display: flex;
+            flex-wrap: wrap;
+            align-content: flex-start;
+
+        }
+        li{
+            background-color: rgb(255, 255, 255);
+            margin-top: 20px;
+            color: black;
+            border-radius: 2px 2px 2px 10px;
+            flex-basis: 100%;
+            display: flex;
+            height: 30px;
+        }
+        a{
+          display: flex;
+          padding: 10px;
+          box-sizing: border-box;
+          text-decoration: none;
+          align-items: center;
+          height: 100%;
+          width: 100%;
+          color: rgb(86, 105, 141);
+
+        }
+        a:hover{
+            background-color: rgb(73, 119, 133);
+            color: white;
+            border-radius: 2px 2px 2px 10px;
+            border: rgb(12, 77, 83) solid 1px;
+        }
+        .przycisk:focus ~ .menu, .menu:hover{
+            transform: translateX(0)
+        }
+        .tytul{
+            font-size: 30px;
+            color: rgb(214, 214, 214);
+        }
+        .przycisk:hover{
+            background-color: rgb(146, 146, 146);
+            border-radius: 5px;
+        }
+        @media (max-width:1000px){
+            header{
+                font-size: 70px;
+            }
+            .przycisk{
+                height:30px;
+                width: 60px;
+                font-size: 15px;
+                
+            }
+            .menu{
+                display: flex;
+                box-sizing: border-box;
+                position: absolute;
+                top: 55px;
+                right: 0;
+                height: 2000px;
+                width: 300px;
+                background-color: rgb(229, 229, 229);
+                transform: translateX(100%);
+                transition: 2s transform ease-in-out;
+                border-radius: 10px 0 0 0;
+
+            }
+            
+        }
+        main{
+            max-height: 1500px;
+            
+            
+        }
+        .napisy{
+            background-color: rgb(229, 229, 229);
+            border-radius: 10px;
+            font-size: 60px;
+            font-family:system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+            text-align: center;
+            width: 900px;
+            margin: auto;
+            margin-top: 50px;
+        }
+        .kafelki{
+            display: flex;
+            justify-content: center;
+
+        }
+        .k1{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 30px;
+            margin-top: 70px;
+            background-color: rgb(229, 229, 229);
+            width: 350px;
+            height: 200px;
+            border-radius: 5px;
+            font-family:system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+            margin-left: 6px;
+            margin-right: 6px;
+        }
+        .k2{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 30px;
+            margin-top: 70px;
+            background-color: rgb(229, 229, 229);
+            width: 350px;
+            height: 200px;
+            border-radius: 5px;
+            font-family:system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+            margin-left: 6px;
+            margin-right: 6px;
+        }
+        .k3{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 30px;
+            margin-top: 70px;
+            background-color: rgb(229, 229, 229);
+            width: 350px;
+            height: 200px;
+            border-radius: 5px;
+            font-family:system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+            margin-left: 6px;
+            margin-right: 6px;
+        }
+        .k4{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 30px;
+            margin-top: 70px;
+            background-color: rgb(229, 229, 229);
+            width: 350px;
+            height: 200px;
+            border-radius: 5px;
+            font-family:system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+            margin-left: 6px;
+            margin-right: 6px;
+        }
+        .k1:hover{
+            border-radius: 5px;
+            background-color: aquamarine;
+            background-image: url(mosty.jfif);
+            color: white;
+
+        }
+        .k2:hover{
+            border-radius: 5px;
+            background-color: aquamarine;
+            background-image: url(drogi.jfif);
+            color: white;
+            
+        }
+        .k3:hover{
+            border-radius: 5px;
+            background-color: aquamarine;
+            background-image: url(koleje.jfif);
+            color: white;
+            
+        }
+        .k4:hover{
+            border-radius: 5px;
+            background-color: aquamarine;
+            background-image: url(nadzór.jfif);
+            color: white;
+            
+        }
+        .lacze{
+            font-size: 35px;
+            font-family:system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+            text-align: center;
+            background-color: rgb(229, 229, 229);
+            border-radius: 5px;
+            width: 1200px;
+            height: 60px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: auto;
+            margin-top: 60px;
+            color: black;
+
+        }
+        .lacze:hover{
+            border-radius: 5px;
+            background-color: rgb(27, 78, 78);
+            color: rgb(255, 255, 255);
+            border: rgb(17, 48, 48) solid 3px;
+
+        }
+        footer{
+            background-color: rgb(73, 73, 73);
+            height: 70px;
+            color: aliceblue;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+            position: relative;
+        }
+        .logo{
+            background-image: url(logo.png);
+            height: 70px;
+            width: 500px;
+            position: absolute;
+            right: 0;
+            bottom: 0;
+            border-radius: 5px;
+
+        }
+        .autor{
+            position: absolute;
+            left: 50px;
+            bottom: 30px;
+            font-size: 20px;
+        }
+    </style>
+</head>
+<body>
+    <header> TOMOST
+        <div class="tytul">PPU TOMOST TOMASZ POCHOPIEŃ</div>
+
+
+    </header>
+    <main>
+        <nav class="nav-side">
+            <button class="przycisk">MENU</button>
+            <div class="menu">
+                <ul>
+                    <li>
+                        <a href="Portfolio.html">O FIRMIE</a>
+                    </li>
+                    <li>
+                        <a href="Kontakt.html">KONTAKT</a>
+                    </li>
+                    <li>
+                        <a href="Zdjecia.html">ZDJĘCIA</a>
+                    </li>
+                </ul>
+            </div> 
+        </nav>
+        <div class="napisy">26 lat działalności <br> 100% profesjonalizmu
+            <br>
+
+        </div>
+        <div class="kafelki">
+            <div class="k1">MOSTY</div>
+            <div class="k2">DROGI</div>
+            <div class="k3">KOLEJE</div>
+            <div class="k4">NADZÓR</div>
+        </div>
+        <div class="hiperlacza">
+            <a href="Portfolio.html" class="lacze">Poznaj nas</a>
+            <a href="Kontakt.html" class="lacze">Napisz do nas</a>
+            <a href="Zdjecia.html" class="lacze">Zobacz nasze możliwości</a>
+        </div>
+        <br>
+
+    </main>
+    
+    <footer>
+        <div class="autor">Autor strony: Maciej Pochopień</div>
+        <div class="logo"></div>
+
+    </footer>
+
+</body>                   
+</html>
